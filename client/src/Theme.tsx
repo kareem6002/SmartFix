@@ -13,7 +13,7 @@ export const useTheme = () => {
 };
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(initialTheme);
-  useEffect(() => { applyTheme(theme); try { localStorage.setItem('sf_theme', theme); } catch { /* storage blocked */ } }, [theme]);
+  useEffect(() => { applyTheme(theme); try { localStorage.setItem('sf_theme', theme); } catch {  } }, [theme]);
   const value = useMemo(() => ({ theme, toggleTheme: () => setTheme(t => t === 'light' ? 'dark' : 'light') }), [theme]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -9,7 +9,7 @@ if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || ['dev-s
   throw new Error('JWT_SECRET must be set to a long random value when NODE_ENV=production');
 export const app = express();
 app.use(cors());
-// Photos travel as base64 inside JSON, so only these two routes accept big bodies; everything else keeps the small default.
+
 const jsonSmall = express.json(); const jsonBig = express.json({ limit: '6mb' });
 const BIG_BODY = new Set(['/api/requests', '/api/portfolio']);
 app.use((req, res, next) => (BIG_BODY.has(req.path) ? jsonBig : jsonSmall)(req, res, next));
@@ -23,7 +23,7 @@ const auth = (...roles: string[]): H => (req, res, next) => {
     next();
   } catch { res.status(401).json({ error: 'Unauthorized' }); }
 };
-// Tiny in-memory limiter (per user) for invite spam protection.
+
 const hits = new Map<string, number[]>();
 const rateLimit = (max: number, windowMs = 60_000): H => (req, res, next) => {
   const now = Date.now(), key = `${req.path}:${req.user?.id || req.ip}`;
@@ -36,11 +36,11 @@ const sign = (u: any) => jwt.sign({ id: u.id, role: u.role, name: u.name }, SECR
 const pub = (u: any) => ({ id: u.id, name: u.name, role: u.role, gender: u.gender });
 app.get('/api/health', (_q, r) => r.json({ ok: true }));
 
-// ---- Auth ----
+
 const PHONE = z.string().trim().regex(/^\+?[\d\s-]{7,15}$/, 'Enter a valid phone number');
 const regSchema = z.object({
   name: z.string().min(2), email: z.string().email().transform(e => e.toLowerCase().trim()), password: z.string().min(6),
-  role: z.enum(['customer','technician','engineer','company']).default('customer'),   // companies register with their company name as `name`
+  role: z.enum(['customer','technician','engineer','company']).default('customer'),
   gender: z.enum(['male','female']), phone: PHONE, address: z.string().trim().min(5, 'Enter your address'),
   category: z.string().optional(), skills: z.array(z.string()).optional(), experienceYears: z.number().optional(), bio: z.string().optional(),
 });
@@ -71,12 +71,12 @@ const meSchema = z.object({
 app.put('/api/me', auth(), wrap(async (req, res) => {
   const d: any = meSchema.parse(req.body);
   const role = req.user.role;
-  if (!['technician', 'engineer'].includes(role)) { delete d.experienceYears; delete d.skills; }   // professional fields
+  if (!['technician', 'engineer'].includes(role)) { delete d.experienceYears; delete d.skills; }
   if (!['technician', 'engineer', 'company'].includes(role)) delete d.bio;
   res.json(withAffiliation(await User.findByIdAndUpdate(req.user.id, d, { new: true }).select('-password').populate(EMPLOYER_POPULATE)));
 }));
 
-// ---- Work history / portfolio ----
+
 const portfolioSchema = z.object({
   label: z.string().trim().min(2).max(80), description: z.string().trim().min(5).max(800),
   photos: z.array(z.string().max(MAX_PHOTO_CHARS).refine(v => DATA_URL.test(v), 'Invalid image')).max(MAX_IMAGES).default([]),
@@ -93,13 +93,13 @@ app.delete('/api/portfolio/:id', auth('technician', 'engineer', 'company'), wrap
   res.json({ ok: true });
 }));
 
-// ---- Teams: company -> engineers -> technicians. The leader invites; the invited person must accept. ----
+
 const isId = (v: string) => /^[a-f\d]{24}$/i.test(v);
 app.get('/api/team', auth('engineer', 'company'), wrap(async (req, res) => {
   const members = await User.find({ employer: req.user.id, role: MEMBER_ROLE[req.user.role as Role] }).select('-password').sort({ name: 1 });
   const invites = await Invite.find({ from: req.user.id, status: 'pending' }).populate('to', 'name email gender role').sort({ createdAt: -1 });
   let out: any[] = members.map(m => m.toObject());
-  if (req.user.role === 'company') {            // org chart: every engineer together with the technicians who work with them
+  if (req.user.role === 'company') {
     const techs = await User.find({ role: 'technician', employer: { $in: members.map(m => m._id) } }).select('name gender category rating reviewCount employer');
     out = out.map(e => ({ ...e, technicians: techs.filter(t => String(t.employer) === String(e._id)) }));
   }
@@ -125,13 +125,13 @@ app.delete('/api/team/members/:id', auth('engineer', 'company'), wrap(async (req
   if (!r?.matchedCount) return res.status(404).json({ error: 'Not found' });
   res.json({ ok: true });
 }));
-// what a technician / engineer sees: invitations waiting for an answer
+
 app.get('/api/invites', auth('technician', 'engineer'), wrap(async (req, res) => {
   const list = await Invite.find({ to: req.user.id, status: 'pending' })
     .populate({ path: 'from', select: 'name gender role employer', populate: { path: 'employer', select: 'name gender role' } }).sort({ createdAt: -1 });
   res.json(list.filter(i => i.from).map(i => {
     const f: any = i.from;
-    const company = f.role === 'engineer' && f.employer?.role === 'company' ? { id: String(f.employer._id), name: f.employer.name } : null;   // tell a technician which company the engineer works for
+    const company = f.role === 'engineer' && f.employer?.role === 'company' ? { id: String(f.employer._id), name: f.employer.name } : null;
     return { _id: i._id, createdAt: (i as any).createdAt, from: { id: String(f._id), name: f.name, gender: f.gender, role: f.role, company } };
   }));
 }));
@@ -139,18 +139,18 @@ const answerInvite = (accept: boolean): H => async (req, res) => {
   const inv = isId(req.params.id) ? await Invite.findOne({ _id: req.params.id, to: req.user.id, status: 'pending' }).populate('from', 'role active') : null;
   const from: any = inv?.from;
   if (!inv || !from?.active || !canInvite(from.role, req.user.role)) return res.status(404).json({ error: 'Not found' });
-  if (accept) await User.updateOne({ _id: req.user.id }, { $set: { employer: from._id } });   // one employer at a time: this replaces any previous one
+  if (accept) await User.updateOne({ _id: req.user.id }, { $set: { employer: from._id } });
   inv.status = accept ? 'accepted' : 'declined'; await inv.save();
   res.json({ ok: true });
 };
 app.post('/api/invites/:id/accept', auth('technician', 'engineer'), wrap(answerInvite(true)));
 app.post('/api/invites/:id/decline', auth('technician', 'engineer'), wrap(answerInvite(false)));
-// leave the team and work alone again
+
 app.delete('/api/me/employer', auth('technician', 'engineer'), wrap(async (req, res) => {
   await User.updateOne({ _id: req.user.id }, { $set: { employer: null } }); res.json({ ok: true });
 }));
 
-// ---- Applications, hiring offers, and in-app inbox ----
+
 const COLLAB_TARGET: Record<string, string> = { technician: 'engineer', engineer: 'company' };
 const OFFER_TARGET: Record<string, string> = { engineer: 'technician', company: 'engineer' };
 const collabSchema = z.object({ email: z.string().email().transform(e => e.toLowerCase().trim()), message: z.string().trim().max(800).optional() });
@@ -201,17 +201,17 @@ const answerCollab = (accept: boolean): H => async (req, res) => {
 app.post('/api/inbox/:id/accept', auth('technician', 'engineer', 'company'), wrap(answerCollab(true)));
 app.post('/api/inbox/:id/decline', auth('technician', 'engineer', 'company'), wrap(answerCollab(false)));
 
-// ---- Categories (admin CRUD) ----
+
 app.get('/api/categories', wrap(async (_q, res) => res.json(await Category.find())));
 app.post('/api/categories', auth('admin'), wrap(async (req, res) => res.status(201).json(await Category.create(req.body))));
 app.put('/api/categories/:id', auth('admin'), wrap(async (req, res) => res.json(await Category.findByIdAndUpdate(req.params.id, req.body, { new: true }))));
 app.delete('/api/categories/:id', auth('admin'), wrap(async (req, res) => { await Category.findByIdAndDelete(req.params.id); res.sendStatus(204); }));
 
-// ---- Technicians & providers ----
+
 app.get('/api/technicians', wrap(async (req, res) => {
   const q: any = { role: 'technician', active: true };
   if (req.query.category) q.category = req.query.category;
-  res.json((await User.find(q).select('-password').sort({ rating: -1 }).populate(EMPLOYER_POPULATE)).map(withAffiliation));   // affiliation = engineer + company they work under
+  res.json((await User.find(q).select('-password').sort({ rating: -1 }).populate(EMPLOYER_POPULATE)).map(withAffiliation));
 }));
 app.get('/api/technicians/:id/reviews', wrap(async (req, res) =>
   res.json(await Review.find({ technician: req.params.id }).populate('customer', 'name').sort({ createdAt: -1 }))));
@@ -240,7 +240,7 @@ app.get('/api/providers/:role/:id', wrap(async (req, res) => {
   const teamSize = teamRole ? await User.countDocuments({ role: teamRole, employer: person._id, active: true }) : 0;
   res.json({ ...withAffiliation(person), teamSize });
 }));
-// ---- Requests / bookings ----
+
 const photoSchema = z.string().max(MAX_PHOTO_CHARS, 'Invalid image').refine(v => DATA_URL.test(v), 'Invalid image');
 const reqSchema = z.object({ technician: z.string(), category: z.string(), description: z.string().min(10), urgent: z.boolean().default(false), scheduledAt: z.coerce.date(),
   photos: z.array(photoSchema).max(MAX_IMAGES).default([]) });
@@ -255,7 +255,7 @@ app.post('/api/requests', auth('customer'), wrap(async (req, res) => {
   const clash = await Req.findOne({ technician: d.technician, scheduledAt: d.scheduledAt, status: { $in: ['pending','accepted','in_progress'] } });
   if (clash) return res.status(409).json({ error: 'Technician is not available at that time' });
   const created = await Req.create({ ...d, photoCount: d.photos.length, customer: req.user.id });
-  const { photos: _omit, ...out } = created.toObject();     // don't echo the photos back
+  const { photos: _omit, ...out } = created.toObject();
   res.status(201).json(out);
 }));
 app.post('/api/requests/provider', auth('customer'), wrap(async (req, res) => {
@@ -266,7 +266,7 @@ app.post('/api/requests/provider', auth('customer'), wrap(async (req, res) => {
   const created = await Req.create({ customer: req.user.id, provider: provider._id, providerRole: d.providerRole, category: d.category, description: d.description, scheduledAt: d.scheduledAt });
   res.status(201).json(created);
 }));
-// Photos are loaded on demand (lists only carry photoCount). Allowed: the customer, the assigned technician, or an admin.
+
 app.get('/api/requests/:id/photos', auth('customer', 'technician', 'admin'), wrap(async (req, res) => {
   const r = /^[a-f\d]{24}$/i.test(req.params.id) ? await Req.findById(req.params.id).select('+photos') : null;
   const allowed = r && (req.user.role === 'admin' || String(req.user.role === 'customer' ? r.customer : r.technician) === req.user.id);
@@ -294,7 +294,7 @@ app.patch('/api/requests/:id/status', auth('customer','technician','engineer','c
   r.status = req.body.status; await r.save(); res.json(r);
 }));
 
-// ---- Reviews ----
+
 app.post('/api/reviews', auth('customer'), wrap(async (req, res) => {
   const { request, rating, comment } = z.object({ request: z.string(), rating: z.number().min(1).max(5), comment: z.string().optional() }).parse(req.body);
   const r = await Req.findOne({ _id: request, customer: req.user.id, status: 'completed' });
@@ -306,7 +306,7 @@ app.post('/api/reviews', auth('customer'), wrap(async (req, res) => {
   r.reviewed = true; await r.save(); res.status(201).json({ ok: true });
 }));
 
-// ---- Admin ----
+
 app.get('/api/admin/stats', auth('admin'), wrap(async (_q, res) => {
   const [customers, technicians, engineers, companies, requests, completed, pending] = await Promise.all([
     User.countDocuments({ role: 'customer' }), User.countDocuments({ role: 'technician' }),

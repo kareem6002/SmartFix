@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { useAuth } from '../auth'; import { api } from '../api';
-import { Avatar } from '../AvatarComponent'; import { Tilt } from '../Tilt'; import { AffChips } from '../AffChips';
+import { Avatar } from '../AvatarComponent'; import { AffChips } from '../AffChips';
 import { worksAlone } from '../affiliation';
 import { Keys, useI18n } from '../i18n';
 
@@ -29,15 +29,14 @@ export function Profile() {
 
   return (
     <div className="profile-page">
-      <Tilt className="profile-card glare" max={6}>
-        <div className="profile-cover" />
-        <div className="profile-avatar"><Avatar role={role} gender={f.gender || user.gender} name={f.name || user.name} size={132} /></div>
+      <div className="profile-card">
+                <div className="profile-avatar"><Avatar role={role} gender={f.gender || user.gender} name={f.name || user.name} size={132} /></div>
         <h3>{f.name || user.name}</h3>
         <span className="role-pill">{t(`role.${role}` as Keys)}</span>
         {me?.email && <p className="profile-email" dir="ltr">{me.email}</p>}
         {pro && me && <p className="small text-muted mb-1">{tc(me.category)} · <span className="stars">★</span> {me.rating ? me.rating.toFixed(1) : t('profile.new')} ({t('profile.reviews', { n: me.reviewCount || 0 })})</p>}
-        {pro && me && <div className="profile-aff">{worksAlone(role, me.affiliation) ? <span className="aff-chip">🧍 {t('aff.alone')}</span> : <AffChips aff={me.affiliation} />}</div>}
-      </Tilt>
+        {pro && me && <div className="profile-aff">{worksAlone(role, me.affiliation) ? <span className="aff-chip">{t('aff.alone')}</span> : <AffChips aff={me.affiliation} />}</div>}
+      </div>
 
       <div className="profile-right">
         <form className="profile-form" onSubmit={save}>

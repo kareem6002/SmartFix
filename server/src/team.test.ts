@@ -32,7 +32,7 @@ describe('affiliationOf', () => {
   });
   it('ignores unpopulated references and impossible links', () => {
     expect(affiliationOf({ role: 'technician', employer: 'someObjectId' })).toEqual({ engineer: null, company: null });
-    expect(affiliationOf({ role: 'technician', employer: company })).toEqual({ engineer: null, company: null });   // a technician is never directly under a company
+    expect(affiliationOf({ role: 'technician', employer: company })).toEqual({ engineer: null, company: null });
     expect(affiliationOf({ role: 'customer', employer: company })).toEqual({ engineer: null, company: null });
   });
 });

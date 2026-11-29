@@ -5,7 +5,7 @@ export type Lang = 'en' | 'ar';
 export type Keys = keyof typeof en;
 export const DICTS: Record<Lang, Record<Keys, string>> = { en, ar };
 
-/** "Hello {name}" + {name:'Sara'} -> "Hello Sara" */
+
 export const format = (s: string, vars?: Record<string, string | number>) =>
   vars ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`)) : s;
 
@@ -17,7 +17,7 @@ export function yearsText(lang: Lang, n: number): string {
   return n <= 10 ? `${n} سنوات من الخبرة` : `${n} سنة من الخبرة`;
 }
 
-// The server replies in English. Known messages are mapped to dictionary keys so they show in the chosen language.
+
 const ERRORS: [RegExp, Keys][] = [
   [/^Network error$/, 'err.network'], [/^Forbidden$/, 'err.forbidden'], [/^Unauthorized$/, 'err.unauthorized'],
   [/^Email already registered$/, 'err.emailTaken'], [/^Invalid email or password$/, 'err.badLogin'], [/^Account deactivated$/, 'err.deactivated'],
@@ -34,6 +34,6 @@ export function errorMessage(lang: Lang, msg: string): string {
   const role = /^This account is not a (customer|technician|admin) account/.exec(msg);
   if (role) return format(d['err.wrongRole'], { role: d[`role.${role[1]}` as Keys].toLowerCase() });
   for (const [re, key] of ERRORS) if (re.test(msg)) return d[key];
-  if (/^[\w.]+: /.test(msg)) return d['err.check'];   // validation errors look like "field: message"
+  if (/^[\w.]+: /.test(msg)) return d['err.check'];
   return msg;
 }

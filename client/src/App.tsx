@@ -3,8 +3,6 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { useAuth, Role } from './auth';
 import { Avatar } from './AvatarComponent';
 import { Logo } from './Logo';
-import { BackgroundFX } from './BackgroundFX';
-import { ComicGuide } from './comic/ComicGuide';
 import { Keys, useI18n } from './i18n';
 import { useTheme } from './Theme';
 import { Register } from './pages/Auth';
@@ -52,7 +50,7 @@ function ThemeToggle() {
   return <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={t(`theme.switch.${next}` as Keys)} title={t(`theme.switch.${next}` as Keys)}><span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span><span className="theme-toggle-label">{t(`theme.${theme}` as Keys)}</span></button>;
 }
 function ProfileMenu() {
-  const { user, logout, openGuide } = useAuth(); const { t } = useI18n(); const [open, setOpen] = useState(false); const box = useRef<HTMLDivElement>(null); const { pathname } = useLocation();
+  const { user, logout } = useAuth(); const { t } = useI18n(); const [open, setOpen] = useState(false); const box = useRef<HTMLDivElement>(null); const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const off = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
@@ -61,24 +59,22 @@ function ProfileMenu() {
     return () => { document.removeEventListener('mousedown', off); document.removeEventListener('keydown', esc); };
   }, []);
   if (!user) return null;
-  return <div className="profile" ref={box}><button className="profile-btn" onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={t('nav.profileMenu')}><Avatar role={user.role} gender={user.gender} name={user.name} size={42} /></button>
+  return <div className="profile" ref={box}><button className="profile-btn" onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open} aria-label={t('nav.profileMenu')}><Avatar role={user.role} name={user.name} size={40} /></button>
     {open && <div className="profile-pop" role="menu"><div className="profile-head"><Avatar role={user.role} gender={user.gender} name={user.name} size={54} /><div><strong>{user.name}</strong><span className="role-pill">{t(`role.${user.role}` as Keys)}</span></div></div>
-      <Link className="pop-item" role="menuitem" to="/profile">👤 {t('menu.profile')}</Link><button className="pop-item" role="menuitem" onClick={() => { setOpen(false); openGuide(); }}>📖 {t('menu.guide')}</button><button className="pop-item danger" role="menuitem" onClick={logout}>↪ {t('menu.logout')}</button></div>}
+      <Link className="pop-item" role="menuitem" to="/profile">{t('menu.profile')}</Link><button className="pop-item danger" role="menuitem" onClick={logout}>{t('menu.logout')}</button></div>}
   </div>;
 }
 
 export default function App() {
-  const { user, guideOpen } = useAuth(); const { t } = useI18n(); const { pathname } = useLocation(); const [menu, setMenu] = useState(false);
-  useEffect(() => setMenu(false), [pathname]);
-  if (!user && pathname === '/') return <Lobby />;
-  return <><BackgroundFX /><header className={`sf-nav ${user ? 'authed' : ''}`}><div className="sf-nav-inner">
-    <Link className="brand" to="/"><Logo /><span className="brand-text">Smart<span>Fix</span></span></Link>
-    {user && <nav className={`nav-links ${menu ? 'open' : ''}`} aria-label={t('nav.primary')}>{LINKS[user.role].map(([to, label, icon]) => <NavLink key={to} end to={to} className={({ isActive }) => `nav-pill ${isActive ? 'active' : ''}`}><span className="nav-icon" aria-hidden="true">{icon}</span><span>{t(label)}</span></NavLink>)}</nav>}
-    <div className="nav-tools"><ThemeToggle /><LangSwitch /></div>
-    {user && <button className="nav-burger" onClick={() => setMenu(m => !m)} aria-label={t('nav.menu')} aria-expanded={menu}>{menu ? '✕' : '☰'}</button>}
-    <ProfileMenu />
+  const { user } = useAuth(); const { t } = useI18n(); const { pathname } = useLocation();
+  return <><header className="nav"><div className="c">
+    <Link className="logo brand" to="/"><Logo /><span className="brand-text">SmartFix</span><span className="mu up">{t('brand.country')}</span></Link>
+    {user && <nav className="seg" aria-label={t('nav.primary')}>{LINKS[user.role].map(([to, label]) => <NavLink key={to} end to={to} className={({ isActive }) => isActive ? 'on' : ''}>{t(label)}</NavLink>)}</nav>}
+    <div className="nav-tools"><ThemeToggle /><LangSwitch />
+      {user && <div className="usr"><div><b>{user.name}</b><div className="mu">{t(`role.${user.role}` as Keys)}</div></div><ProfileMenu /></div>}
+    </div>
   </div></header>
-  <main className="container py-4 page"><Routes>
+  <main className="c page"><Routes>
     <Route path="/" element={<Landing />} /><Route path="/login" element={<Navigate to="/" replace />} /><Route path="/login/:role" element={<Login />} /><Route path="/register" element={<Register />} />
     <Route path="/profile" element={<LoggedIn><Profile /></LoggedIn>} /><Route path="/technicians" element={<Technicians />} /><Route path="/providers" element={<ProvidersDirectory />} />
     <Route path="/professionals/:role/:id" element={<ProviderProfile />} /><Route path="/book/:role/:id" element={<Guard role="customer"><ProviderBooking /></Guard>} />
@@ -86,5 +82,7 @@ export default function App() {
     <Route path="/team" element={<Guard role={['engineer', 'company']}><Team /></Guard>} /><Route path="/inbox" element={<Guard role={['technician', 'engineer', 'company']}><Inbox /></Guard>} />
     <Route path="/work-history" element={<Guard role={['technician', 'engineer', 'company']}><WorkHistoryPage /></Guard>} /><Route path="/collaborate" element={<Guard role={['technician', 'engineer', 'company']}><CollaborationPage /></Guard>} />
     <Route path="/admin" element={<Guard role="admin"><AdminDashboard /></Guard>} /><Route path="*" element={<h3>{t('page.notFound')}</h3>} />
-  </Routes></main>{user && guideOpen && <ComicGuide />}</>;
+  </Routes></main>
+  <footer className="ft"><div className="c rw"><span><b>SmartFix {t('brand.country')}</b> · {t('landing.tagline')}</span><span>{t('landing.cities')}</span></div></footer>
+  </>;
 }

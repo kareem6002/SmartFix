@@ -3,7 +3,7 @@ import { api } from './api';
 import { useI18n } from './i18n';
 import './pages/newrequest.css';
 
-/** "View photos" button for a request: loads the customer's photos on demand and shows them in a lightbox. */
+
 export function RequestPhotos({ id, count }: { id: string; count: number }) {
   const { t, err } = useI18n();
   const [open, setOpen] = useState(false); const [photos, setPhotos] = useState<string[] | null>(null); const [big, setBig] = useState<string | null>(null); const [msg, setMsg] = useState('');

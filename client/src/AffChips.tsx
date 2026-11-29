@@ -1,7 +1,7 @@
 import { Affiliation } from './affiliation';
 import { useI18n } from './i18n';
 
-/** Small badges: "With Eng. Tarek" and "Under <company>" (shown to customers on technician cards, and on profiles). */
+
 export function AffChips({ aff }: { aff?: Affiliation | null }) {
   const { t } = useI18n();
   if (!aff || (!aff.engineer && !aff.company)) return null;

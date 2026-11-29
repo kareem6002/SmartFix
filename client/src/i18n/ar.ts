@@ -1,7 +1,7 @@
 import type { en } from './en';
-// Arabic dictionary — must contain every key of the English one.
+
 export const ar: Record<keyof typeof en, string> = {
-  // ---- navigation / shell ----
+
   'nav.home': 'الرئيسية', 'nav.technicians': 'الفنيون', 'nav.newRequest': 'طلب جديد', 'nav.myRequests': 'طلباتي',
   'nav.myJobs': 'مهامي', 'nav.dashboard': 'لوحة التحكم', 'nav.menu': 'تبديل القائمة', 'nav.profileMenu': 'فتح قائمة الملف الشخصي', 'nav.language': 'اللغة',
   'menu.profile': 'ملفي الشخصي', 'menu.guide': 'الدليل السريع', 'menu.logout': 'تسجيل الخروج',
@@ -12,13 +12,13 @@ export const ar: Record<keyof typeof en, string> = {
   'role.admin.blurb': 'أدر المستخدمين والخدمات وإحصاءات المنصة.',
   'common.continue': 'متابعة',
 
-  // ---- first screen ----
-  'landing.eyebrow': '🛠️ SmartFix · صيانة المنزل بكل سهولة',
+
+  'landing.eyebrow': 'SmartFix · صيانة المنزل بكل سهولة',
   'landing.hi': 'أهلاً بك!',
   'landing.sub': 'أخبرنا كيف تريد استخدام SmartFix وسنأخذك إلى المكان المناسب.',
   'landing.alt': 'عائلة SmartFix: الفنيون والعملاء والمهندسون والشركات والمسؤولون معاً',
 
-  // ---- lobby (first screen: photo -> reception -> tablet) ----
+
   'lobby.alt': 'ردهة مركز SmartFix للابتكار مع فرق الإدارة والشركات والفنيين والمهندسين أثناء العمل',
   'lobby.enter': 'ادخل',
   'lobby.greet': 'أهلاً بك في SmartFix! كيف تحب أن تنضم إلينا؟',
@@ -26,7 +26,7 @@ export const ar: Record<keyof typeof en, string> = {
   'lobby.swipe': 'اسحب لتشاهد الأدوار', 'lobby.choose': 'اختر', 'lobby.prev': 'الدور السابق', 'lobby.next': 'الدور التالي',
   'lobby.pickRole': 'اختر دوراً',
   'lobby.admin': 'دخول المسؤول',
-  // ---- login / register ----
+
   'auth.changeRole': 'تغيير الدور', 'auth.login': 'تسجيل الدخول', 'auth.loginSub': 'أدخل بياناتك للدخول إلى حساب {role} الخاص بك.',
   'auth.email': 'البريد الإلكتروني', 'auth.password': 'كلمة المرور', 'auth.emailPh': 'you@example.com', 'auth.passwordPh': 'كلمة المرور الخاصة بك',
   'auth.show': 'إظهار', 'auth.hide': 'إخفاء', 'auth.showPw': 'إظهار كلمة المرور', 'auth.hidePw': 'إخفاء كلمة المرور',
@@ -39,12 +39,12 @@ export const ar: Record<keyof typeof en, string> = {
   'reg.about': 'نبذة عنك', 'reg.aboutPh': 'عرّف العملاء بعملك', 'reg.submit': 'إنشاء الحساب',
   'reg.creating': 'جارٍ إنشاء الحساب…', 'reg.have': 'لديك حساب بالفعل؟',
 
-  // ---- profile ----
-  'profile.title': 'البيانات الشخصية', 'profile.save': 'حفظ التغييرات', 'profile.saving': 'جارٍ الحفظ…', 'profile.saved': 'تم حفظ الملف الشخصي ✓',
+
+  'profile.title': 'البيانات الشخصية', 'profile.save': 'حفظ التغييرات', 'profile.saving': 'جارٍ الحفظ…', 'profile.saved': 'تم حفظ الملف الشخصي ',
   'profile.reviews': '{n} تقييم', 'profile.new': 'جديد',
 
-  // ---- customer ----
-  'home.welcome': 'مرحباً بعودتك، {name} 👋', 'home.title1': 'إصلاحات المنزل', 'home.title2': 'أصبحت بسيطة.',
+
+  'home.welcome': 'مرحباً بعودتك، {name}', 'home.title1': 'إصلاحات المنزل', 'home.title2': 'أصبحت بسيطة.',
   'home.lead': 'اعثر على فنيين موثوقين، واحجز خلال دقائق، وتابع كل إصلاح من الطلب حتى الإنجاز.',
   'home.start': 'ابدأ الإصلاح', 'home.browse': 'تصفّح الفنيين', 'home.services': 'خدماتنا', 'home.how': 'كيف يعمل',
   'home.top': 'الفنيون الأعلى تقييماً', 'home.heroAlt': 'فنية من SmartFix ترفع إبهامها',
@@ -56,26 +56,26 @@ export const ar: Record<keyof typeof en, string> = {
   'techs.title': 'ابحث عن فني', 'techs.all': 'الكل', 'techs.none': 'لا يوجد فنيون في هذه الفئة حتى الآن.',
   'new.title': 'طلب صيانة جديد', 'new.describe': 'صف المشكلة…',
   'new.category': 'الفئة…', 'new.technician': 'الفني…',
-  'new.emergency': '🚨 طوارئ', 'new.book': 'احجز الموعد',
+  'new.emergency': 'طوارئ', 'new.book': 'احجز الموعد',
   'my.title': 'طلباتي', 'my.cancel': 'إلغاء', 'my.rate': 'قيّم الفني', 'my.comment': 'تعليق', 'my.submit': 'إرسال', 'my.none': 'لا توجد طلبات بعد.',
 
-  // ---- technician ----
-  'jobs.title': 'مهامي', 'jobs.urgent': '🚨 عاجل', 'jobs.none': 'لا توجد مهام بعد.',
+
+  'jobs.title': 'مهامي', 'jobs.urgent': 'عاجل', 'jobs.none': 'لا توجد مهام بعد.',
   'act.accept': 'قبول', 'act.reject': 'رفض', 'act.start': 'بدء العمل', 'act.complete': 'تم الإنجاز',
 
-  // ---- admin ----
+
   'admin.categories': 'الفئات', 'admin.newCat': 'فئة جديدة', 'admin.add': 'إضافة', 'admin.users': 'المستخدمون', 'admin.bookings': 'الحجوزات',
   'admin.name': 'الاسم', 'admin.email': 'البريد', 'admin.role': 'الدور', 'admin.customer': 'العميل', 'admin.technician': 'الفني',
   'admin.category': 'الفئة', 'admin.when': 'الموعد', 'admin.status': 'الحالة', 'admin.deactivate': 'تعطيل', 'admin.activate': 'تفعيل',
   'stat.customers': 'العملاء', 'stat.technicians': 'الفنيون', 'stat.requests': 'الطلبات', 'stat.completed': 'المكتملة', 'stat.pending': 'قيد الانتظار',
 
-  // ---- statuses & categories ----
+
   'status.pending': 'قيد الانتظار', 'status.accepted': 'تم القبول', 'status.in_progress': 'قيد التنفيذ', 'status.completed': 'مكتمل',
   'status.rejected': 'مرفوض', 'status.cancelled': 'ملغى',
   'cat.Plumbing': 'السباكة', 'cat.Electrical Repairs': 'إصلاحات الكهرباء', 'cat.Air Conditioning and Maintenance': 'التكييف والصيانة',
   'cat.Carpentry': 'النجارة', 'cat.Painting': 'الدهان', 'cat.General Home Maintenance': 'صيانة المنزل العامة',
 
-  // ---- errors ----
+
   'err.network': 'تعذّر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.', 'err.forbidden': 'ليس لديك صلاحية لتنفيذ هذا الإجراء.',
   'err.unauthorized': 'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.', 'err.emailTaken': 'هذا البريد الإلكتروني مسجّل بالفعل.',
   'err.badLogin': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', 'err.deactivated': 'تم تعطيل هذا الحساب.',
@@ -87,7 +87,7 @@ export const ar: Record<keyof typeof en, string> = {
   'err.request': 'فشل الطلب',
 
 
-  // ---- new request page ----
+
   'nr.eyebrow': 'احجز في 3 خطوات سهلة', 'nr.sub': 'أخبرنا بما يحدث، وأضف صوراً إن أردت، واختر الخدمة التي تحتاجها.',
   'nr.step1': 'ما الذي يحتاج إصلاحاً؟', 'nr.step1.sub': 'صف المشكلة وأضف صوراً',
   'nr.step2': 'اختر الخدمة والفني', 'nr.step2.sub': 'نعرض فقط الفنيين المختصين بها',
@@ -105,12 +105,12 @@ export const ar: Record<keyof typeof en, string> = {
   'nr.ticket.none': 'لم يُحدد بعد', 'nr.ticket.photos': 'الصور ({n})',
   'nr.check.describe': 'وصف المشكلة', 'nr.check.service': 'اختيار الخدمة', 'nr.check.tech': 'اختيار الفني', 'nr.check.time': 'تحديد الموعد',
   'nr.progress': 'تم {n} من {total}', 'nr.hint': 'أكمل كل الخطوات لإتمام الحجز.', 'nr.booking': 'جارٍ الحجز…',
-  'photos.view': '📷 عرض الصور ({n})', 'photos.hide': 'إخفاء الصور', 'photos.loading': 'جارٍ التحميل…', 'photos.close': 'إغلاق',
+  'photos.view': 'عرض الصور ({n})', 'photos.hide': 'إخفاء الصور', 'photos.loading': 'جارٍ التحميل…', 'photos.close': 'إغلاق',
   'err.image': 'تعذّر استخدام هذه الصورة. اختر صورة أخرى.', 'err.tooMany': 'طلبات كثيرة. انتظر دقيقة وحاول مرة أخرى.',
   'err.tooLarge': 'الصور كبيرة جداً. جرّب عدداً أقل أو صوراً أصغر.',
 
 
-  // ---- engineers & companies ----
+
   'role.engineer': 'مهندس', 'role.company': 'شركة',
   'role.engineer.blurb': 'قُد فريقاً من الفنيين وأشرف على العمل.',
   'role.company.blurb': 'أدر مهندسيك وفريقك بالكامل.',
@@ -125,12 +125,12 @@ export const ar: Record<keyof typeof en, string> = {
   'aff.invites': 'الدعوات', 'aff.invites.none': 'لا توجد دعوات حالياً.',
   'aff.inviteFromEngineer': 'دعوة من {name} للانضمام إلى الفريق.', 'aff.inviteFromCompany': 'دعوة من شركة {name} للعمل لديها.',
   'aff.inviteVia': 'الشركة: {name}', 'aff.replaceNote': 'قبول الدعوة يحلّ محل جهة عملك الحالية.',
-  'aff.chipEngineer': '👷 مع {name}', 'aff.chipCompany': '🏢 ضمن شركة {name}',
-  'aff.sampleEngineer': '👷 مع م. طارق', 'aff.sampleCompany': '🏢 ضمن شركة النور للمقاولات', 'aff.sampleInCompany': '🏢 العمل في شركة: النور للمقاولات',
+  'aff.chipEngineer': 'مع {name}', 'aff.chipCompany': 'ضمن شركة {name}',
+  'aff.sampleEngineer': 'مع م. طارق', 'aff.sampleCompany': 'ضمن شركة النور للمقاولات', 'aff.sampleInCompany': 'العمل في شركة: النور للمقاولات',
   'team.title.engineer': 'فريقي', 'team.title.company': 'مهندسونا',
   'team.sub.engineer': 'تصفّح فنييك واستكشف ملفاتهم وأزل أعضاء الفريق عند الحاجة.',
   'team.sub.company': 'تصفّح مهندسي شركتك واستكشف ملفاتهم وأزل أعضاء الفريق عند الحاجة.',
-  'team.inviteTitle': 'دعوة بالبريد الإلكتروني', 'team.emailPh': 'name@example.com', 'team.invite': 'إرسال الدعوة', 'team.sending': 'جارٍ الإرسال…', 'team.inviteSent': 'تم إرسال الدعوة ✓',
+  'team.inviteTitle': 'دعوة بالبريد الإلكتروني', 'team.emailPh': 'name@example.com', 'team.invite': 'إرسال الدعوة', 'team.sending': 'جارٍ الإرسال…', 'team.inviteSent': 'تم إرسال الدعوة ',
   'team.hint.engineer': 'يجب أن يملك الشخص حساب فني في SmartFix، ويقبل الدعوة من ملفه الشخصي.',
   'team.hint.company': 'يجب أن يملك الشخص حساب مهندس في SmartFix، ويقبل الدعوة من ملفه الشخصي.',
   'team.membersTech': 'فنيّو فريقي', 'team.membersEng': 'مهندسونا',
@@ -141,88 +141,13 @@ export const ar: Record<keyof typeof en, string> = {
   'err.noAccount': 'لا يوجد حساب بهذا البريد الإلكتروني.', 'err.notTechnician': 'هذا الحساب ليس حساب فني.', 'err.notEngineer': 'هذا الحساب ليس حساب مهندس.',
   'err.alreadyMember': 'هذا الشخص موجود بالفعل في فريقك.', 'err.inviteSent': 'لقد أرسلت دعوة إلى هذا الشخص بالفعل.',
 
-  // ---- comic guide: interface ----
-  'guide.label': 'الدليل السريع لـ SmartFix', 'guide.series': 'مغامرات SmartFix', 'guide.issue': 'العدد {n}', 'guide.skip': 'تخطي',
-  'guide.next': 'التالي', 'guide.back': 'السابق', 'guide.done': 'هيا بنا! 🚀', 'guide.dontShow': 'لا تعرض هذا مرة أخرى',
-  'guide.lookFor': 'ابحث عن هذا:', 'guide.page': 'الصفحة {n} من {total}',
-  'sfx.wow': 'رائع!', 'sfx.done': 'تم!', 'sfx.go': 'هيا!', 'sfx.stars': '٥ نجوم!',
 
-  // ---- comic guide: customer ----
-  'cg.c1.title': 'أهلاً بك في SmartFix!', 'cg.c1.p1.cap': 'بيتك.. وأبطالنا.',
-  'cg.c1.p1.b1': 'مرحباً، أنا سامي! هذا فريق SmartFix — نحن نصلح وأنت تسترخي!',
-  'cg.c1.p2.b1': 'النجدة! حوض المطبخ يتسرّب. من أين أبدأ؟',
-  'cg.c1.p3.b1': 'اضغط «{a}» في الشريط العلوي، أو «{b}» في الصفحة الرئيسية. بكل سهولة!',
-  'cg.c2.title': 'اعثر على فنّيك', 'cg.c2.p1.cap': 'تعرّف على المحترفين',
-  'cg.c2.p1.b1': 'افتح «{a}» لترى الجميع: الصورة والتخصص وسنوات الخبرة وتقييم النجوم.',
-  'cg.c2.p2.b1': 'اختر فئة مثل «{a}»، ثم اضغط «{b}» عند الفني الذي يعجبك.',
-  'cg.c2.p3.b1': 'نصيحة: ألتقط صوراً للمشكلة ليرى الفني ما هو معطّل بالضبط! الأمر عاجل؟ أفعّل «{a}»!',
-  'cg.c3.title': 'احجز وتابع وقيّم',
-  'cg.c3.p1.b1': 'اختر التاريخ والوقت ثم اضغط «{a}». هذا كل شيء!',
-  'cg.c3.p2.b1': 'في «{a}» أتابع طلبي خطوة بخطوة — الشارات الملوّنة توضّح مرحلة الطلب.',
-  'cg.c3.p3.b1': 'غيّرت رأيك؟ «{a}» متاح ما دام الطلب قيد الانتظار أو مقبولاً. انتهى العمل؟ اضغط «{b}»!',
-  'cg.c3.p3.b2': 'وصورتي هنا في الأعلى تفتح ملفي الشخصي وهذا الدليل وتسجيل الخروج.',
 
-  // ---- comic guide: technician ----
-  'cg.t1.title': 'أهلاً بك في الفريق!', 'cg.t1.p1.cap': 'أدواتك. جدولك.',
-  'cg.t1.p1.b1': 'أهلاً بك في الفريق! لوحة مهامك تجدها تحت «{a}».',
-  'cg.t1.p2.b1': 'يصلك هنا كل طلب من العملاء مع التاريخ والمشكلة وحالته.',
-  'cg.t1.p3.b1': 'عندما أفعّل «{a}» يظهر طلبي بعبارة «{b}» وإطار أحمر. ابدأ بهذه المهام أولاً!',
-  'cg.t2.title': 'أنجز المهمة', 'cg.t2.p1.cap': 'حان وقت العمل!',
-  'cg.t2.p1.b1': 'طلب جديد؟ اضغط «{a}» لتتولّاه، أو «{b}» إن لم يناسبك.',
-  'cg.t2.p2.b1': 'في اليوم المحدد اضغط «{a}». سيرى العميل أن الحالة أصبحت «{b}».',
-  'cg.t2.p3.b1': 'عندما تضغط «{a}» أستطيع تقييم عملك!',
-  'cg.t3.title': 'أنت وسمعتك',
-  'cg.t3.p1.b1': 'التقييمات الجيدة تساعد العملاء على اختيارك — نحن نقارن النجوم والخبرة!',
-  'cg.t3.p2.b1': 'حافظ على ملفك محدّثاً: النبذة وسنوات الخبرة والهاتف والعنوان. ثم اضغط «{a}».',
-  'cg.t3.p3.b1': 'صورتك تفتح «{a}» و«{b}» و«{c}». يمكنك إعادة هذا الدليل في أي وقت!',
-  'cg.t3.p3.b2': 'بالتوفيق!',
 
-  // ---- comic guide: admin ----
-  'cg.a1.title': 'أهلاً بك في مركز القيادة!', 'cg.a1.p1.cap': 'غرفة التحكم',
-  'cg.a1.p1.b1': 'أهلاً بك! كل شيء يُدار من «{a}».',
-  'cg.a1.p2.b1': 'تعدّ البطاقات في الأعلى العملاء والفنيين والمهندسين والشركات والطلبات والمكتملة والمعلّقة.',
-  'cg.a1.p3.b1': 'تحتاج خدمة جديدة؟ اكتب اسمها تحت «{a}» ثم اضغط «{b}».',
-  'cg.a2.title': 'الناس والقواعد',
-  'cg.a2.p1.b1': 'يعرض «{a}» الجميع: الاسم والبريد والدور.',
-  'cg.a2.p2.b1': 'هل يخالف أحدهم القواعد؟ اضغط «{a}» — لن يتمكن من الدخول حتى تضغط «{b}».',
-  'cg.a2.p3.b1': 'احذف أي خدمة بعلامة ✕ بجوار اسمها.',
-  'cg.a3.title': 'الحجوزات وأنت',
-  'cg.a3.p1.b1': 'يعرض «{a}» كل الطلبات: العميل والفني والفئة والموعد والحالة.',
-  'cg.a3.p2.b1': 'الحالات الطارئة تحمل 🚨 بجوار الفئة — ابقَ منتبهاً لها!',
-  'cg.a3.p3.b1': 'صورتك تفتح «{a}» و«{b}» و«{c}».',
-  'cg.a3.p3.b2': 'أهلاً بك معنا!',
 
-  // ---- comic guide: engineer ----
-  'cg.eng1.title': 'أهلاً بك في فريق المهندسين!', 'cg.eng1.p1.cap': 'قُد فريقك',
-  'cg.eng1.p1.b1': 'أهلاً بك! ابنِ فريقك وقُده من «{a}».',
-  'cg.eng1.p2.b1': 'افتح «{a}» لإرسال عرض عمل إلى فني باستخدام «{b}».',
-  'cg.eng1.p3.b1': 'وصلني عرضك! أراجعه وأقبله من الوارد.',
-  'cg.eng2.title': 'فريقك', 'cg.eng2.p1.cap': 'الجميع في مكان واحد',
-  'cg.eng2.p1.b1': 'يظهر فريقك هنا. استخدم «{a}» لاستكشاف الملف أو «{b}» لإزالة العضو.',
-  'cg.eng2.p2.b1': 'استخدم «{a}» بجوار اسم العضو لإزالته من فريقك.',
-  'cg.eng2.p3.b1': 'عندما أحجز فنياً أرى مع من يعمل — وهذا يبني الثقة!',
-  'cg.eng3.title': 'ضمن شركة',
-  'cg.eng3.p1.b1': 'يمكن لشركة دعوتك للعمل لديها. اقبل الدعوة من «{a}».',
-  'cg.eng3.p2.b1': 'يعرض ملفك «{a}» افتراضياً، أو الشركة التي تعمل فيها. ويظهر ذلك لفنييك أيضاً!',
-  'cg.eng3.p3.b1': 'صورتك تفتح «{a}» و«{b}» و«{c}». يمكنك إعادة هذا الدليل في أي وقت!',
-  'cg.eng3.p3.b2': 'ابنِ شيئاً رائعاً!',
 
-  // ---- comic guide: company ----
-  'cg.com1.title': 'أهلاً بشركتك!', 'cg.com1.p1.cap': 'نمِّ شركتك',
-  'cg.com1.p1.b1': 'أهلاً بك! مهندسوك تجدهم تحت «{a}».',
-  'cg.com1.p2.b1': 'افتح «{a}» وأرسل عرض عمل إلى مهندس باستخدام «{b}». يمكنه الرد من الوارد.',
-  'cg.com1.p3.b1': 'قبلتُ الدعوة! الآن يعرض ملفي أنني أعمل في شركتكم.',
-  'cg.com2.title': 'هيكل شركتك', 'cg.com2.p1.cap': 'الفريق بالكامل',
-  'cg.com2.p1.b1': 'استكشف ملف المهندس باستخدام «{a}»، أو أزله من الفريق باستخدام «{b}».',
-  'cg.com2.p2.b1': 'أعمل مع مهندس، لذلك يعرض ملفي أيضاً الشركة التي أعمل ضمنها.',
-  'cg.com2.p3.b1': 'يستطيع العملاء رؤية الشركة التي يعمل الفني ضمنها — وهذا يبني الثقة.',
-  'cg.com3.title': 'القرار بيدك',
-  'cg.com3.p1.b1': 'يستطيع المهندس المغادرة في أي وقت بزر «{a}» والعودة إلى العمل منفرداً.',
-  'cg.com3.p2.b1': 'يمكنك إزالة مهندس من فريقك بزر «{a}».',
-  'cg.com3.p3.b1': 'صورتك تفتح «{a}» و«{b}» و«{c}».',
-  'cg.com3.p3.b2': 'أهلاً بك معنا!',
 
-  // ---- department discovery, bookings, workspace and appearance ----
+
   'nav.primary': 'التنقل الرئيسي', 'nav.providers': 'ابحث عن خدمة', 'nav.inbox': 'الوارد', 'nav.workHistory': 'سجل الأعمال', 'nav.applications': 'الطلبات والعروض',
   'theme.dark': 'الوضع الداكن', 'theme.light': 'الوضع الفاتح', 'theme.switch.dark': 'التبديل إلى الوضع الداكن', 'theme.switch.light': 'التبديل إلى الوضع الفاتح',
   'common.loading': 'جارٍ التحميل…',
@@ -239,7 +164,57 @@ export const ar: Record<keyof typeof en, string> = {
   'provider.project.complex': 'إصلاح معقد يحتاج إلى عدة فنيين', 'provider.project.design': 'تصميم أو بناء منزل أو مبنى سكني', 'provider.project.property': 'معاينة عقاري أثناء وجودي خارج البلاد', 'provider.project.maintenance': 'مشروع صيانة أو متابعة مستمرة للعقار', 'provider.project.other': 'مشروع هندسي أو عقاري آخر', 'provider.booking': 'جارٍ إرسال الطلب…', 'provider.submitBooking': 'إرسال طلب الحجز', 'provider.cancel': 'إلغاء', 'provider.requestLabel.engineer': 'طلب مشروع هندسي', 'provider.requestLabel.company': 'طلب مشروع للشركة',
   'inbox.title': 'الوارد', 'inbox.subtitle': 'الطلبات والعروض وطلبات المشروعات الواردة، إضافة إلى طلباتك وعروضك الصادرة.', 'inbox.companySubtitle': 'طلبات مشروعات العملاء والمهندسون المتقدمون للعمل مع شركتك.', 'inbox.pending': '{n} قيد الانتظار', 'inbox.emptyTitle': 'الوارد فارغ حالياً', 'inbox.emptyText': 'ستظهر هنا طلبات المشروعات أو طلبات الانضمام أو عروض العمل الجديدة.', 'inbox.customerRequestFrom': 'طلب مشروع من {name}', 'inbox.sentYou': 'أرسل إليك {name} {kind}', 'inbox.youSent': 'أرسلت إلى {name} {kind}', 'inbox.application': 'طلب انضمام', 'inbox.offer': 'عرض عمل', 'inbox.viewPortfolio': 'عرض معرض أعمال الشركة', 'inbox.hidePortfolio': 'إخفاء معرض أعمال الشركة',
   'collab.pageTitle': 'الطلبات والعروض', 'collab.pageSubtitle': 'قدّم طلباً للانضمام إلى فريق أو أرسل عرض عمل إلى محترف.', 'collab.title': 'وسّع شبكة عملك', 'collab.subtitle': 'تظل طلبات الانضمام وعروض العمل داخل SmartFix.', 'collab.apply': 'طلب الانضمام للعمل', 'collab.offer': 'إرسال عرض عمل', 'collab.applyTo': 'التقدم إلى {role}', 'collab.offerTo': 'عرض دور على {role}', 'collab.applicationSent': 'تم إرسال طلب الانضمام. سيظهر في الوارد لديهم.', 'collab.offerSent': 'تم إرسال عرض العمل. سيظهر في الوارد لديهم.', 'collab.sending': 'جارٍ الإرسال…', 'collab.sendApplication': 'إرسال طلب الانضمام', 'collab.sendOffer': 'إرسال العرض', 'collab.applicationPlaceholder': 'عرّف بنفسك وبالعمل الذي ترغب في إنجازه…', 'collab.offerPlaceholder': 'أضف الدور أو المشروع أو الشروط التي تريد مناقشتها…',
-  'work.title': 'سجل الأعمال', 'work.subtitle': 'اعرض مشروعاتك السابقة مع الصور وتسميات الخدمات والأوصاف.', 'work.previousTitle': 'الأعمال السابقة', 'work.previousSubtitle': 'اعرض ما بنيته أو أصلحته. أضف اسم الخدمة والوصف والصور.', 'work.serviceLabel': 'اسم الخدمة', 'work.servicePlaceholder': 'كهرباء، سباكة، تكييف…', 'work.photos': 'الصور', 'work.photoLimit': 'حتى 4 صور لكل مشروع', 'work.description': 'الوصف', 'work.descriptionPlaceholder': 'ما المشكلة، وكيف عالجتها؟', 'work.imageReadError': 'تعذّرت قراءة إحدى الصور.', 'work.added': 'تمت إضافة العمل السابق ✓', 'work.selectedPhoto': 'صورة العمل المحدد {n}', 'work.add': 'إضافة عمل سابق',
+  'work.title': 'سجل الأعمال', 'work.subtitle': 'اعرض مشروعاتك السابقة مع الصور وتسميات الخدمات والأوصاف.', 'work.previousTitle': 'الأعمال السابقة', 'work.previousSubtitle': 'اعرض ما بنيته أو أصلحته. أضف اسم الخدمة والوصف والصور.', 'work.serviceLabel': 'اسم الخدمة', 'work.servicePlaceholder': 'كهرباء، سباكة، تكييف…', 'work.photos': 'الصور', 'work.photoLimit': 'حتى 4 صور لكل مشروع', 'work.description': 'الوصف', 'work.descriptionPlaceholder': 'ما المشكلة، وكيف عالجتها؟', 'work.imageReadError': 'تعذّرت قراءة إحدى الصور.', 'work.added': 'تمت إضافة العمل السابق ', 'work.selectedPhoto': 'صورة العمل المحدد {n}', 'work.add': 'إضافة عمل سابق',
   'team.manageApplications': 'إدارة الطلبات', 'team.explore': 'استكشف', 'team.techCount': '{n} فنيين في فريق هذا المهندس',
   'status.declined': 'تم الرفض',
+  'brand.country': 'مصر',
+  'landing.title': 'صيانة منزلية موثوقة في مصر، احجز في 60 ثانية',
+  'landing.lead': 'اختر نوع الحساب الذي تحتاجه، سجّل الدخول، صف المشكلة وسنوصلك بمحترف موثّق.',
+  'landing.join': 'اختر كيف تريد الانضمام',
+  'landing.joinHint': 'لكل دور مساحة عمل خاصة به.',
+  'landing.tagline': 'منزلك في أيدٍ أمينة.',
+  'landing.cities': 'القاهرة · الجيزة · الإسكندرية',
+  'home.greeting': 'أهلاً بك في بيتك، {name}.',
+  'home.heroEyebrow': 'صيانة منزلية ذكية',
+  'home.heroTitle': 'صيانة منزلية موثوقة في مصر، احجز في 60 ثانية',
+  'home.heroLead': 'وفّر عناء الاتصال هنا وهناك. صف المشكلة بالصور، اختر فنياً موثّقاً وموعداً، وتابع الإصلاح حتى النهاية.',
+  'home.browseCats': 'تصفح فئات الخدمات',
+  'home.catHint': 'اضغط على فئة لعرض فنييها.',
+  'home.tracker': 'متابعة طلباتك الحالية',
+  'home.trackerSub': 'تابع طلب الإصلاح من الحجز حتى الإنجاز.',
+  'home.bookRepair': '+ احجز إصلاحاً',
+  'home.viewAll': 'عرض كل الطلبات',
+  'home.noRequests': 'لا توجد طلبات بعد. احجز أول إصلاح لك.',
+  'catalog.title': 'دليل الفنيين الموثّقين',
+  'catalog.sub': 'محترفون ذوو خبرة وتقييمات حقيقية من العملاء.',
+  'catalog.all': 'كل التخصصات',
+  'stage.placed': 'تم الطلب',
+  'stage.assigned': 'تم التعيين',
+  'stage.progress': 'قيد التنفيذ',
+  'stage.completed': 'مكتمل',
+  'guar.title': 'ضمان SmartFix',
+  'guar.1.t': 'فحص دقيق',
+  'guar.1.d': 'تتم مراجعة كل محترف قبل ظهوره في الدليل.',
+  'guar.2.t': 'أسعار واضحة',
+  'guar.2.d': 'اتفق على السعر مع المحترف. بلا رسوم مخفية.',
+  'guar.3.t': 'تابع كل خطوة',
+  'guar.3.d': 'تابع كل طلب من التقديم حتى الإنجاز ثم قيّم العمل.',
+  'tech.eyebrow': 'مساحة عمل الفني',
+  'tech.headline': 'العمل الجيد يبدأ من هنا.',
+  'tech.headSub': 'مهامك وجدولك وتقييماتك في مكان واحد.',
+  'tech.statJobs': 'إجمالي المهام',
+  'tech.statDone': 'المهام المكتملة',
+  'tech.statRating': 'التقييم',
+  'tech.statOpen': 'المهام المفتوحة',
+  'tech.queue': 'الطلبات الواردة وقائمة العمل',
+  'tech.queueSub': 'راجع طلبات العملاء، اقبل الطلبات وحدّث تقدم العمل.',
+  'tech.today': 'الجدول القادم',
+  'tech.todayNone': 'لا شيء مجدول بعد.',
+  'tech.verified': 'محترف موثّق',
+  'admin.eyebrow': 'الإدارة',
+  'admin.headline': 'رؤية واضحة لـ SmartFix.',
+  'admin.access': 'صلاحيات المدير',
+  'card.rate': 'التقييم',
+  'card.startRate': 'الخبرة',
+  'jobs.assigned': 'المسند إليه',
 };

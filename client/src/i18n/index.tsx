@@ -5,11 +5,11 @@ import { DICTS, Keys, Lang, errorMessage, format, yearsText } from './core';
 export type { Keys, Lang } from './core';
 
 export const getInitialLang = (): Lang => {
-  try { const s = localStorage.getItem('sf_lang'); if (s === 'ar' || s === 'en') return s; } catch { /* storage blocked */ }
+  try { const s = localStorage.getItem('sf_lang'); if (s === 'ar' || s === 'en') return s; } catch {  }
   return (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
 };
 
-/** Swap Bootstrap between its left-to-right and right-to-left builds, then set <html lang/dir>. */
+
 export function applyDocLang(lang: Lang): Promise<void> {
   const href = lang === 'ar' ? bsRtl : bsLtr;
   const old = document.getElementById('bs-css') as HTMLLinkElement | null;
@@ -20,18 +20,18 @@ export function applyDocLang(lang: Lang): Promise<void> {
     link.rel = 'stylesheet'; link.href = href;
     const finish = () => { old?.remove(); link.id = 'bs-css'; done(); resolve(); };
     link.onload = finish; link.onerror = finish;
-    document.head.prepend(link);              // before our own styles so ours still win
+    document.head.prepend(link);
   });
 }
 
 interface Ctx {
   lang: Lang; dir: 'ltr' | 'rtl'; setLang: (l: Lang) => void;
   t: (key: Keys, vars?: Record<string, string | number>) => string;
-  tc: (category: string) => string;          // category name from the database -> translated label
-  ts: (status: string) => string;            // request status -> translated label
+  tc: (category: string) => string;
+  ts: (status: string) => string;
   years: (n: number) => string;
   date: (d: string | number | Date) => string;
-  err: (message: string) => string;          // server error -> translated message
+  err: (message: string) => string;
 }
 const I18nCtx = createContext<Ctx>(null!);
 export const useI18n = () => useContext(I18nCtx);
@@ -39,7 +39,7 @@ export const useI18n = () => useContext(I18nCtx);
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);
   const setLang = useCallback((l: Lang) => {
-    try { localStorage.setItem('sf_lang', l); } catch { /* ignore */ }
+    try { localStorage.setItem('sf_lang', l); } catch {  }
     applyDocLang(l).then(() => setLangState(l));
   }, []);
   const value = useMemo<Ctx>(() => {

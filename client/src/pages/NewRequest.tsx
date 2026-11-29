@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './newrequest.css';
 import { api } from '../api';
 import { Avatar } from '../AvatarComponent';
-import { Tilt } from '../Tilt'; import { AffChips } from '../AffChips';
+import { AffChips } from '../AffChips';
 import { Keys, useI18n } from '../i18n';
 import { ICONS } from './Customer';
 import { MAX_PHOTOS, fileToDataUrl } from '../imageTools';
@@ -31,7 +31,7 @@ export function NewRequest() {
 
   const pickCategory = (name: string) => { if (name !== catRef.current) { setCategory(name); setTechnician(''); } };
 
-  // ---- photos ----
+
   const addFiles = async (files: FileList | File[]) => {
     const imgs = [...files].filter(f => f.type.startsWith('image/'));
     if (!imgs.length) { setPhotoErr(t('nr.photos.bad')); return; }
@@ -46,7 +46,7 @@ export function NewRequest() {
   const removePhoto = (i: number) => { setPhotos(photos.filter((_, n) => n !== i)); setPhotoErr(''); };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files); };
 
-  // ---- completeness ----
+
   const descOk = desc.trim().length >= MIN_DESC, svcOk = !!category, techOk = !!technician, timeOk = !!when && new Date(when).getTime() > Date.now();
   const done = [descOk, svcOk, techOk, timeOk]; const doneCount = done.filter(Boolean).length; const ready = doneCount === 4 && !busy;
   const tech = techs.find(x => x._id === technician);
@@ -61,7 +61,7 @@ export function NewRequest() {
 
   return (
     <form className="nr-page" onSubmit={submit} noValidate>
-      {/* ---------- hero ---------- */}
+
       <section className="nr-hero">
         <div className="nr-hero-copy">
           <span className="eyebrow">{t('nr.eyebrow')}</span>
@@ -72,15 +72,11 @@ export function NewRequest() {
               <li key={k} className={ok ? 'done' : ''}><b>{ok ? '✓' : i + 1}</b>{t(k)}</li>)}
           </ol>
         </div>
-        <Tilt className="nr-hero-art" max={6}>
-          <span className="orb o1" aria-hidden="true">📷</span><span className="orb o2" aria-hidden="true">✨</span><span className="orb o3" aria-hidden="true">🔧</span>
-          <img src="/comic/sam.webp" alt="" />
-        </Tilt>
       </section>
 
       <div className="nr-grid">
         <div className="nr-main">
-          {/* ---------- 1. describe + photos ---------- */}
+
           <section className="nr-card">
             <header className="nr-card-head"><Num n={1} ok={descOk} /><div><h2>{t('nr.step1')}</h2><p>{t('nr.step1.sub')}</p></div></header>
             <div className="nr-split">
@@ -92,7 +88,7 @@ export function NewRequest() {
                 <div className={`nr-drop ${over ? 'over' : ''} ${photos.length ? 'compact' : ''}`} role="button" tabIndex={0}
                   onClick={() => fileRef.current?.click()} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), fileRef.current?.click())}
                   onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onDrop}>
-                  <span className="nr-drop-icon" aria-hidden="true">📷</span>
+
                   <b>{photos.length ? t('nr.photos.more') : t('nr.photos.title')}</b>
                   <small>{t('nr.photos.hint', { n: MAX_PHOTOS })}</small>
                   <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={e => { if (e.target.files) addFiles(e.target.files); e.target.value = ''; }} />
@@ -101,20 +97,20 @@ export function NewRequest() {
                 {photos.length > 0 && <div className="nr-thumbs">{photos.map((src, i) =>
                   <div key={i} className="nr-thumb">
                     <img src={src} alt="" /><button type="button" aria-label={t('nr.photos.remove')} onClick={() => removePhoto(i)}>✕</button></div>)}</div>}
-                <small className="nr-note">🔒 {t('nr.photos.note')}</small>
+                <small className="nr-note">{t('nr.photos.note')}</small>
               </div>
             </div>
           </section>
 
-          {/* ---------- 2. service + technician ---------- */}
+
           <section className="nr-card">
             <header className="nr-card-head"><Num n={2} ok={svcOk && techOk} /><div><h2>{t('nr.step2')}</h2><p>{t('nr.step2.sub')}</p></div></header>
             <div className="nr-cats">{cats.map(c =>
               <button type="button" key={c._id} className={`nr-cat ${category === c.name ? 'on' : ''}`} aria-pressed={category === c.name} onClick={() => pickCategory(c.name)}>
-                <span className="nr-cat-icon" aria-hidden="true">{ICONS[c.name] || '🛠️'}</span><b>{tc(c.name)}</b><i className="nr-tick" aria-hidden="true">✓</i>
+                <b>{tc(c.name)}</b><i className="nr-tick" aria-hidden="true">✓</i>
               </button>)}</div>
             <h3 className="nr-sub">{t('nr.tech.title')}</h3>
-            {!category ? <div className="nr-empty">👆 {t('nr.tech.pick')}</div>
+            {!category ? <div className="nr-empty">{t('nr.tech.pick')}</div>
               : !techs.length ? <div className="nr-empty">{t('techs.none')}</div>
               : <div className="nr-techs">{techs.map(x =>
                 <button type="button" key={x._id} className={`nr-tech ${technician === x._id ? 'on' : ''}`} aria-pressed={technician === x._id} onClick={() => setTechnician(x._id)}>
@@ -125,7 +121,7 @@ export function NewRequest() {
                   <i className="nr-tick" aria-hidden="true">✓</i></button>)}</div>}
           </section>
 
-          {/* ---------- 3. when ---------- */}
+
           <section className="nr-card">
             <header className="nr-card-head"><Num n={3} ok={timeOk} /><div><h2>{t('nr.step3')}</h2><p>{t('nr.step3.sub')}</p></div></header>
             <div className="nr-when">
@@ -144,21 +140,21 @@ export function NewRequest() {
           </section>
         </div>
 
-        {/* ---------- live ticket ---------- */}
+
         <aside className="nr-aside">
           <div className="nr-ticket">
             <div className="nr-ticket-top">
               <div><small>{t('nr.ticket.title')}</small>
                 <strong>{category ? tc(category) : t('nr.ticket.none')}</strong>
                 {urgent && <span className="badge bg-danger mt-1">{t('jobs.urgent')}</span>}</div>
-              <span className={`nr-ticket-icon ${category ? 'on' : ''}`}>{category ? (ICONS[category] || '🛠️') : '🛠️'}</span>
+              <span className={`nr-ticket-icon ${category ? 'on' : ''}`}>{category ? (ICONS[category] || '') : ''}</span>
             </div>
             <div className="nr-perf" aria-hidden="true" />
             <div className="nr-ticket-body">
               <div className="nr-row"><small>{t('nr.ticket.tech')}</small>
-                {tech ? <span className="nr-row-val"><Avatar role="technician" gender={tech.gender} name={tech.name} size={34} /> {tech.name}</span> : <span className="nr-none">{t('nr.ticket.none')}</span>}</div>
-              <div className="nr-row"><small>{t('nr.ticket.when')}</small>{when ? <span className="nr-row-val">📅 {whenLabel}</span> : <span className="nr-none">{t('nr.ticket.none')}</span>}</div>
-              {photos.length > 0 && <div className="nr-row"><small>📷 {t('nr.ticket.photos', { n: photos.length })}</small>
+                {tech ? <span className="nr-row-val"><Avatar role="technician" name={tech.name} size={34} /> {tech.name}</span> : <span className="nr-none">{t('nr.ticket.none')}</span>}</div>
+              <div className="nr-row"><small>{t('nr.ticket.when')}</small>{when ? <span className="nr-row-val">{whenLabel}</span> : <span className="nr-none">{t('nr.ticket.none')}</span>}</div>
+              {photos.length > 0 && <div className="nr-row"><small>{t('nr.ticket.photos', { n: photos.length })}</small>
                 <span className="nr-mini">{photos.map((p, i) => <img key={i} src={p} alt="" />)}</span></div>}
               <ul className="nr-check">{([[descOk, 'nr.check.describe'], [svcOk, 'nr.check.service'], [techOk, 'nr.check.tech'], [timeOk, 'nr.check.time']] as [boolean, Keys][]).map(([ok, k]) =>
                 <li key={k} className={ok ? 'ok' : ''}><i>{ok ? '✓' : ''}</i>{t(k)}</li>)}</ul>

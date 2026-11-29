@@ -28,7 +28,7 @@ export async function seed() {
     console.log('Demo data seeded (password for all demo accounts: demo123)');
   }
   if (!demo) return;
-  // Demo accounts: fill in gender/phone/address if missing (so they get a profile photo).
+
   const DEMO: Record<string, ['male' | 'female', string, string]> = {
     'ahmed@smartfix.com': ['male', '01001110001', 'Maadi, Cairo'], 'samir@smartfix.com': ['male', '01001110002', 'Heliopolis, Cairo'],
     'omar@smartfix.com': ['male', '01001110003', 'Nasr City, Cairo'], 'youssef@smartfix.com': ['male', '01001110004', 'Dokki, Giza'],
@@ -37,7 +37,7 @@ export async function seed() {
   };
   for (const [email, [gender, phone, address]] of Object.entries(DEMO))
     await User.updateOne({ email, gender: { $exists: false } }, { $set: { gender, phone, address } });
-  // Demo team chain (created once, never overwritten): company -> engineer -> technicians. Layla is an engineer who works alone.
+
   const hash = await bcrypt.hash('demo123', 10);
   const ensure = async (email: string, data: Record<string, unknown>) => {
     const found = await User.findOne({ email }); if (found) return { user: found, created: false };
@@ -49,6 +49,6 @@ export async function seed() {
     category: 'General Home Maintenance', experienceYears: 12, bio: 'Civil engineer supervising home-maintenance projects and leading a team of technicians.', employer: co.user._id });
   await ensure('layla@smartfix.com', { name: 'Layla Fathy', role: 'engineer', gender: 'female', phone: '01001110012', address: 'Zamalek, Cairo',
     category: 'Electrical Repairs', experienceYears: 7, bio: 'Electrical engineer working independently on wiring and lighting projects.' });
-  if (tarek.created)   // Ahmed and Omar work with Tarek (only if they were still working alone)
+  if (tarek.created)
     await User.updateMany({ email: { $in: ['ahmed@smartfix.com', 'omar@smartfix.com'] }, employer: null }, { $set: { employer: tarek.user._id } });
 }
