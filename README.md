@@ -1,3 +1,7 @@
+# SmartFix 2
+
+Rebuilt front-end (flat design), same backend features.
+
 # SmartFix 🛠️
 Home maintenance & technician booking platform — DEPI React Frontend Web Developer capstone.
 
@@ -29,10 +33,9 @@ App: http://localhost:5173 · API: http://localhost:4000/api · Admin: `admin@sm
 Photo upload (multer), real-time chat (Socket.io), notifications, cost estimates, LLM-based classification, technician availability slots, Kubernetes manifests.
 
 
-## Languages & the comic guide
+## Languages
 - **English / العربية** switch is in the top bar (also on the login screens). The choice is remembered, the page flips to right-to-left for Arabic, and Bootstrap swaps to its RTL build.
 - All text lives in `client/src/i18n/en.ts` and `ar.ts` (Arabic is type-checked against English, and `npm test` fails if a key or `{placeholder}` is missing). Server error messages are mapped to translations in `i18n/core.ts`.
-- **Comic guide**: after every login/sign-up each role (customer, technician, admin) sees 3 comic pages explaining the buttons, with **Skip** and "Don't show this again". It can be replayed from the profile photo menu → *Quick guide*. The story is data in `client/src/comic/story.ts`; character art is in `client/public/comic/`.
 
 ## Photos on the New request page
 Customers can attach up to 3 photos of the problem to a request (compressed in the browser before upload). They are stored on the request and the assigned technician (or an admin) can view them on demand via `GET /api/requests/:id/photos`. Photo validation shared by requests and portfolios lives in `server/src/photos.ts` (tests in `photos.test.ts`). The customer always picks the service category themselves.

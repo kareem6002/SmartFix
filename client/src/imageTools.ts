@@ -1,6 +1,6 @@
 export const MAX_PHOTOS = 3;
 
-/** Scale (w,h) down so the longest side is at most `max` (never scales up). */
+
 export const fitWithin = (w: number, h: number, max: number) => {
   const s = Math.min(1, max / Math.max(w, h));
   return { w: Math.max(1, Math.round(w * s)), h: Math.max(1, Math.round(h * s)) };
@@ -13,7 +13,7 @@ const load = (file: File): Promise<HTMLImageElement> => new Promise((resolve, re
   img.src = url;
 });
 
-/** Resize + re-encode as JPEG so a phone photo (several MB) becomes ~100-300 KB before it is analysed / uploaded. */
+
 export async function fileToDataUrl(file: File, maxSide = 1280, maxChars = 380_000): Promise<string> {
   const img = await load(file);
   let side = maxSide;

@@ -1,13 +1,13 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth'; import { api } from '../api';
-import { PasswordField, ROLES, homeFor } from './Login';
+import { PasswordField, homeFor } from './Login';
 import { Keys, useI18n } from '../i18n';
 
 type SignUpRole = 'customer' | 'technician' | 'engineer' | 'company';
 const SIGN_UP: SignUpRole[] = ['customer', 'technician', 'engineer', 'company'];
 
-/** Sign-up. The role comes from the first screen via ?role=… - we never ask for it again. Admins can't sign up. */
+
 export function Register() {
   const [qs] = useSearchParams(); const role = qs.get('role') as SignUpRole | null;
   if (!role || !SIGN_UP.includes(role)) return <Navigate to="/" replace />;
@@ -18,10 +18,10 @@ function RegisterForm({ role }: { role: SignUpRole }) {
   const { register } = useAuth(); const { t, tc, err: tr } = useI18n(); const nav = useNavigate();
   const [cats, setCats] = useState<any[]>([]); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   const [f, setF] = useState({ name: '', email: '', password: '', gender: '', phone: '', address: '', category: '', experienceYears: '', bio: '' });
-  const pro = role === 'technician' || role === 'engineer', company = role === 'company';   // technicians & engineers have a specialty and experience
+  const pro = role === 'technician' || role === 'engineer', company = role === 'company';
   useEffect(() => { if (pro) api('/categories').then(setCats).catch(() => {}); }, [pro]);
   const set = (k: string) => (e: any) => setF({ ...f, [k]: e.target.value });
-  const info = ROLES[role]; const label = t(`role.${role}` as Keys);
+  const label = t(`role.${role}` as Keys);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setErr(''); setBusy(true);
@@ -37,7 +37,7 @@ function RegisterForm({ role }: { role: SignUpRole }) {
     <section className="auth-page">
       <form className="auth-card wide" onSubmit={submit}>
         <Link to={`/login/${role}`} className="auth-back"><span className="arr">←</span> {t('reg.back')}</Link>
-        <div className="auth-badge"><span>{info.icon}</span>{label}</div>
+        <div className="auth-badge">{label}</div>
         <h2>{t('reg.title')}</h2>
         <p className="auth-sub">{t('reg.sub')}</p>
         {err && <div className="auth-error" role="alert">{err}</div>}

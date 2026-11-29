@@ -1,4 +1,4 @@
-// Vercel entry point: wraps the Express API, connecting to MongoDB once per warm instance.
+
 import express from 'express';
 import mongoose from 'mongoose';
 import { app as api } from './src/app';

@@ -23,7 +23,7 @@ export function Team() {
     {err && <div className="alert alert-danger" role="alert">{err}</div>}
     <section className="team-block"><h4 className="section-title">{t(role === 'company' ? 'team.membersEng' : 'team.membersTech')} ({members.length})</h4>
       {!members.length ? <div className="nr-empty">{t(`team.empty.${role}` as Keys)}</div> : <div className="team-grid">{members.map(m => <article key={m._id} className="team-card team-card-large card">
-        <div className="team-card-photo"><Avatar role={memberRole} gender={m.gender} name={m.name} size={118} /><span className="team-role-mark">{memberRole === 'engineer' ? '📐' : '🛠️'}</span></div>
+        <div className="team-card-photo"><Avatar role={memberRole} gender={m.gender} name={m.name} size={118} /><span className="team-role-mark">{memberRole === 'engineer' ? '' : ''}</span></div>
         <div className="team-card-content"><span className="provider-kind">{t(`role.${memberRole}` as Keys)}</span><h3>{memberRole === 'engineer' ? t('title.engineer', { name: m.name }) : m.name}</h3>
           <p className="provider-meta">{m.category ? tc(m.category) : t(`provider.specialty.${memberRole}` as Keys)}{m.experienceYears != null ? ` · ${years(m.experienceYears)}` : ''}</p>
           {memberRole === 'technician' && <div className="provider-rating"><span className="stars" dir="ltr">{stars(m.rating || 0)}</span> {m.rating ? m.rating.toFixed(1) : t('tech.new')} · {t('profile.reviews', { n: m.reviewCount || 0 })}</div>}

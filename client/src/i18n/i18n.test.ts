@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { en } from './en'; import { ar } from './ar';
 import { DICTS, errorMessage, format, yearsText } from './core';
-import { STORY } from '../comic/story';
 
 const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
 
@@ -26,23 +25,5 @@ describe('translations', () => {
     expect(errorMessage('ar', 'This account is not a technician account. Go back and choose the right role.')).toContain('فني');
     expect(errorMessage('ar', 'phone: Enter a valid phone number')).toBe(ar['err.phone']);
     expect(errorMessage('en', 'something unknown')).toBe('something unknown');
-  });
-});
-
-describe('comic story', () => {
-  const roles = Object.keys(STORY) as (keyof typeof STORY)[];
-  it('has 3 comics of 3 panels for every role', () => {
-    expect([...roles].sort()).toEqual(['admin', 'company', 'customer', 'engineer', 'technician']);
-    for (const r of roles) { expect(STORY[r]).toHaveLength(3); for (const pg of STORY[r]) expect(pg.panels).toHaveLength(3); }
-  });
-  it('every bubble fills exactly the placeholders it uses, in both languages', () => {
-    for (const r of roles) for (const pg of STORY[r]) for (const p of pg.panels) for (const b of p.bubbles)
-      for (const lang of ['en', 'ar'] as const) {
-        const used = [...DICTS[lang][b.k].matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().join(',');
-        expect([r, b.k, lang, used]).toEqual([r, b.k, lang, 'abc'.slice(0, (b.v ?? []).length).split('').join(',')]);
-      }
-  });
-  it('duo panels have two characters and two bubbles', () => {
-    for (const r of roles) for (const pg of STORY[r]) for (const p of pg.panels) if (p.kind === 'duo') { expect(Array.isArray(p.who)).toBe(true); expect(p.bubbles).toHaveLength(2); }
   });
 });

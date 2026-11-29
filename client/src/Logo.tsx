@@ -1,12 +1,10 @@
-// SmartFix mark: orange house outline with a wrench, on a navy tile.
-export function Logo({ size = 38 }: { size?: number }) {
+
+export function Logo({ size = 36 }: { size?: number }) {
   return (
-    <svg className="logo-mark" width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="SmartFix">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2a3fa8" /><stop offset="1" stopColor="#14205c" /></linearGradient></defs>
-      <rect width="48" height="48" rx="13" fill="url(#lg)" />
-      <path d="M9 25 24 11l15 14" fill="none" stroke="#f58220" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M13.5 23v14h21V23" fill="none" stroke="#f58220" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M20 33.5 27.5 26a4 4 0 0 1 5-5l-2.6 2.6.6 2.2 2.2.6 2.6-2.6a4 4 0 0 1-5 5l-7.5 7.5a1.7 1.7 0 0 1-2.4-2.4Z" fill="#fff" />
-    </svg>
+    <span className="lg" style={{ width: size, height: size }} role="img" aria-label="SmartFix">
+      <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" aria-hidden="true">
+        <path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z" />
+      </svg>
+    </span>
   );
 }

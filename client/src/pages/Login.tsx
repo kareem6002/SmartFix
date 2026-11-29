@@ -1,19 +1,12 @@
 import { FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useAuth, Role } from '../auth';
-import { Tilt } from '../Tilt';
 import { Keys, useI18n } from '../i18n';
 
-export const ROLES: Record<Role, { icon: string; art: string; loginArt: string; tile: string }> = {   // order = order of the cards on the first screen
-  customer: { icon: '🏠', art: '/art/customers.webp', loginArt: '/art/customers.webp', tile: 'tile-customer' },
-  technician: { icon: '🔧', art: '/art/tech-duo.webp', loginArt: '/art/tech-female.webp', tile: 'tile-tech' },
-  engineer: { icon: '👷', art: '/art/engineers.webp', loginArt: '/art/engineers.webp', tile: 'tile-eng' },
-  company: { icon: '🏢', art: '/art/company.webp', loginArt: '/art/company.webp', tile: 'tile-company' },
-  admin: { icon: '🛡️', art: '/art/admins.webp', loginArt: '/art/admins.webp', tile: 'tile-admin' },
-};
+export const ROLES: Record<Role, true> = { customer: true, technician: true, engineer: true, company: true, admin: true };
 export const homeFor = (r: Role) => (r === 'admin' ? '/admin' : r === 'technician' ? '/tech' : r === 'engineer' || r === 'company' ? '/team' : '/');
 
-/** Renders "SmartFix" with the orange "Fix" wherever it appears inside a translated sentence. */
+
 export const Brand = ({ text }: { text: string }) =>
   <>{text.split('SmartFix').map((part, i, a) => <span key={i}>{part}{i < a.length - 1 && <>Smart<b>Fix</b></>}</span>)}</>;
 
@@ -31,7 +24,7 @@ export function PasswordField({ id, value, onChange, placeholder, autoComplete, 
   );
 }
 
-/** Step 2 — email + password for the chosen role. */
+
 export function Login() {
   const { role } = useParams();
   if (!role || !(role in ROLES)) return <Navigate to="/" replace />;
@@ -42,7 +35,7 @@ function LoginForm({ role }: { role: Role }) {
   const { login } = useAuth(); const { t, err: tr } = useI18n(); const nav = useNavigate();
   const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
   const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
-  const info = ROLES[role]; const label = t(`role.${role}` as Keys);
+  const label = t(`role.${role}` as Keys);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setErr(''); setBusy(true);
@@ -53,12 +46,9 @@ function LoginForm({ role }: { role: Role }) {
   return (
     <section className="auth-page">
       <div className="auth-split">
-        <Tilt className={`auth-art ${info.tile}`} max={5}>
-          <img src={info.loginArt} alt="" />
-        </Tilt>
         <form className="auth-card" onSubmit={submit}>
-          <Link to="/" state={{ skipIntro: true }} className="auth-back"><span className="arr">←</span> {t('auth.changeRole')}</Link>
-          <div className="auth-badge"><span>{info.icon}</span>{label}</div>
+          <Link to="/" className="auth-back"><span className="arr">←</span> {t('auth.changeRole')}</Link>
+          <div className="auth-badge">{label}</div>
           <h2>{t('auth.login')}</h2>
           <p className="auth-sub">{t('auth.loginSub', { role: label.toLowerCase() })}</p>
 

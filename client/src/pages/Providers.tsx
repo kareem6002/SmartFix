@@ -9,7 +9,7 @@ import { toLocalInput } from '../datetime';
 
 export type ProviderRole = 'technician' | 'engineer' | 'company';
 const ROLES: ProviderRole[] = ['technician', 'engineer', 'company'];
-const roleIcon: Record<ProviderRole, string> = { technician: '🛠️', engineer: '📐', company: '🏢' };
+const roleIcon: Record<ProviderRole, string> = { technician: '', engineer: '', company: '' };
 const specialty = (role: ProviderRole, t: (k: Keys) => string) => t(`provider.specialty.${role}` as Keys);
 
 function ProviderCard({ person }: { person: any }) {

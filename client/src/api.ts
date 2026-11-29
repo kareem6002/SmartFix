@@ -7,9 +7,9 @@ export async function api<T = any>(path: string, method = 'GET', body?: unknown)
       method, body: body ? JSON.stringify(body) : undefined,
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     });
-  } catch { throw new Error('Network error'); }   // translated by the UI (see i18n/core.ts)
+  } catch { throw new Error('Network error'); }
   const d = await r.json().catch(() => ({}));
-  // Expired/invalid token (e.g. the 7 days are over): clear it and send the user to log in again.
+
   if (r.status === 401 && token && !path.startsWith('/auth/')) {
     localStorage.removeItem('token'); localStorage.removeItem('user');
     window.location.assign('/login');
