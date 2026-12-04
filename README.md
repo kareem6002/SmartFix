@@ -1,70 +1,87 @@
-# SmartFix 2
+# SmartFix
 
-Rebuilt front-end (flat design), same backend features.
+## 📎 Project Name
+SmartFix — Home Maintenance & Technician Booking Platform
 
-# SmartFix 🛠️
-Home maintenance & technician booking platform — DEPI React Frontend Web Developer capstone.
+## 📌 Project Overview
+SmartFix is a full-stack web platform that connects customers with home-service providers. Customers describe a problem (with photos), browse and book technicians, engineers or companies, and track the job to completion. Providers manage their work, build teams (companies employ engineers, engineers lead technicians), and showcase portfolios. An admin dashboard manages users, categories and all bookings. The app is fully bilingual (English / العربية with RTL) and supports light and dark themes.
 
-**Stack:** React 18 · TypeScript · Vite · Bootstrap 5 · React Router · Node.js · Express · MongoDB (Mongoose) · JWT · Zod · Vitest · Docker · GitHub Actions
+## 👥 Team Members
+- Anas Mohamed Gamal
+- Sandy
+- Mariam Wael
+- Kareem
+- Ahmed Mohamed
+
+## 🎓 Instructor
+Hesham Mohamed
+
+## ⚒️ Technologies Used
+- Frontend: React 18, TypeScript, Vite, Bootstrap 5, React Router
+- Backend: Node.js, Express, TypeScript
+- Database: MongoDB (Mongoose)
+- Auth & validation: JWT, bcrypt, Zod
+- Testing & DevOps: Vitest, Docker, GitHub Actions (CI)
+- Hosting: Render + MongoDB Atlas
+
+## 🎯 Project Objectives
+- Let customers request home services with photo attachments and book the right provider
+- Give technicians, engineers and companies a structured workflow: accept/reject, status flow (accepted → in progress → completed), work history
+- Support real-world collaboration: companies employ engineers, engineers lead technician teams, with applications and hiring offers through an inbox
+- Provide an admin dashboard for stats, user management and category management
+- Deliver a bilingual (EN/AR, RTL), accessible UI with light and dark themes
+
+## 📦 Project Scope
+- Five account roles: customer, technician, engineer, company, admin
+- Service requests with up to 3 photos, emergency requests sorted first, double-booking prevention
+- Provider discovery with filters and portfolios; ratings and reviews
+- Team/collaboration system: applications, offers, inbox, affiliation badges
+- Admin dashboard: stats, activate/deactivate users, category CRUD, all bookings
+- Full i18n (English/Arabic with RTL) and theme support
+- Out of scope (roadmap): real-time chat, notifications, cost estimates, availability slots
+
+## 📅 Project Plan (5 Weeks)
+- Week 1: Requirements, UI design, project setup, database models, authentication (JWT + roles)
+- Week 2: Customer flow — categories, provider browsing, service requests with photos, bookings
+- Week 3: Provider flow — technician/engineer/company dashboards, job status flow, reviews, portfolios
+- Week 4: Teams & collaboration — applications, hiring offers, inbox, affiliations; admin dashboard
+- Week 5: Bilingual UI + themes, testing, Docker, CI, deployment, documentation and final presentation
+
+## 🔗 Project Link
+- GitHub: https://github.com/kareem6002/SmartFix
+- Live demo: https://smartfix-2-9qng.onrender.com
+
+---
 
 ## Run with Docker
-    node setup.mjs            # first run only: creates .env with generated secrets
-    docker compose up --build
-App: http://localhost:5173 · API: http://localhost:4000/api · Admin: `admin@smartfix.com` with the generated ADMIN_PASSWORD in your `.env` (see "Running with Docker" below)
+```
+node setup.mjs   # first run only: creates .env with generated secrets
+docker compose up --build
+```
+App: http://localhost:5173 · API: http://localhost:4000/api
 
 ## Run locally
-    cd server && npm i && npm run dev     # needs MongoDB on :27017
-    cd client && npm i && npm run dev
-    npm test                              # in server/ and client/
+```
+cd server && npm i && npm run dev   # needs MongoDB on :27017
+cd client && npm i && npm run dev
+npm test                            # in server/ and client/
+```
 
 ## What's included
 | Area | Implemented |
 |---|---|
-| Auth | Register/login, bcrypt, JWT, role guards (customer/technician/admin) on API and routes |
-| Customer | Browse categories & technicians, filter, request + booking, cancel, track status, rate/review |
-| Technician | Profile at signup, accept/reject, status flow (accepted → in progress → completed) |
+| Auth | Register/login, bcrypt, JWT, role guards (customer/technician/engineer/company/admin) |
+| Customer | Browse categories & providers, filter, request + booking, cancel, track status, rate/review |
+| Provider | Profile at signup, accept/reject, status flow, work history, portfolios |
 | Admin | Stats, activate/deactivate users, category CRUD, all bookings |
-| Extras | Photo attachments on requests (viewable by the assigned technician), 🚨 emergency requests sorted first, double-booking prevention, status state machine, Zod validation, CI, auto-seeded categories |
+| Extras | Photo attachments, emergency requests first, double-booking prevention, Zod validation, CI |
 
 ## API (summary)
 `POST /auth/register|login` · `GET/PUT /me` · `GET /categories` (admin: POST/PUT/DELETE) · `GET /technicians?category=` · `POST /requests` · `GET /requests` · `GET /requests/:id/photos` · `PATCH /requests/:id/status` · `POST /reviews` · `GET /admin/stats|users|requests` · `PATCH /admin/users/:id/active`
 
-## Roadmap (Priority 2)
-Photo upload (multer), real-time chat (Socket.io), notifications, cost estimates, LLM-based classification, technician availability slots, Kubernetes manifests.
-
-
 ## Languages
-- **English / العربية** switch is in the top bar (also on the login screens). The choice is remembered, the page flips to right-to-left for Arabic, and Bootstrap swaps to its RTL build.
-- All text lives in `client/src/i18n/en.ts` and `ar.ts` (Arabic is type-checked against English, and `npm test` fails if a key or `{placeholder}` is missing). Server error messages are mapped to translations in `i18n/core.ts`.
-
-## Photos on the New request page
-Customers can attach up to 3 photos of the problem to a request (compressed in the browser before upload). They are stored on the request and the assigned technician (or an admin) can view them on demand via `GET /api/requests/:id/photos`. Photo validation shared by requests and portfolios lives in `server/src/photos.ts` (tests in `photos.test.ts`). The customer always picks the service category themselves.
+- English / العربية switch in the top bar; the choice is remembered, the page flips to RTL for Arabic.
+- All text lives in `client/src/i18n/en.ts` and `ar.ts` (Arabic is type-checked against English).
 
 ## Roles, engineers and companies
-SmartFix has five kinds of accounts: **customer, technician, engineer, company, admin** (admins are created by the owner; everyone else signs up from the first screen).
-
-**Who works under whom:** a *company* employs *engineers*, and an *engineer* leads *technicians*. Everyone works **alone by default**.
-- An engineer opens **My team**, enters a technician's email and sends an invitation; a company does the same with engineers under **Our engineers**.
-- Nothing changes until the invited person accepts (Profile -> *Where I work* -> Accept). Accepting replaces their previous employer. They can leave at any time ("Leave and work alone"), and engineers/companies can remove members.
-- A technician's profile says *Working alone*, *Working with Eng. X*, and - if that engineer works in a company - *Under company: Y*. An engineer's profile says *Working alone* or *Working in company: Y*. Customers see the same badges on technician cards.
-- Code: `server/src/team.ts` (rules + tests in `team.test.ts`), routes `GET/POST /api/team...`, `GET /api/invites`, `POST /api/invites/:id/accept|decline`, `DELETE /api/me/employer`.
-
-Demo accounts (password `demo123`): `company@smartfix.com` (Al Noor Contracting) -> `engineer@smartfix.com` (Tarek Salem) -> technicians `ahmed@smartfix.com` and `omar@smartfix.com`; `layla@smartfix.com` is an engineer working alone.
-
-
-## First screen (lobby)
-Logged-out visitors land on a full-screen photo of the SmartFix lobby (`client/public/art/lobby.webp`) with only an **Enter** button.
-Enter zooms the camera onto the receptionist, who greets you in a speech bubble; then a tablet rises where you swipe through the four
-sign-up roles (customer, technician, engineer, company) and tap one to reach its login page. Admins use the small "Admin sign in" link on the tablet.
-Code: `client/src/pages/Lobby.tsx` + `lobby.css`. To re-aim the zoom, change `FACE_X/FACE_Y` at the top of `Lobby.tsx`.
-
-
-## Running with Docker
-1. Run `node setup.mjs` once. It creates `.env` (from `.env.example`) with a freshly generated `JWT_SECRET` and `ADMIN_PASSWORD`. Secrets are only written to `.env`, never printed. Re-running it never overwrites values you already set.
-2. Optional: edit `.env` and set `SEED_DEMO=true` for local demo accounts (password `demo123`; never use in public).
-3. `docker compose up --build`
-4. The admin account `admin@smartfix.com` is created on first start with the `ADMIN_PASSWORD` from your `.env`. There is no shared default password. If the database already has an admin, its password is unchanged.
-5. For a hosted deployment, set `VITE_API_URL` in `.env` to the public API URL before building (it is baked into the client build; rebuild after changing it).
-6. Existing databases: seeding never deletes or changes existing users. If you ran an earlier version, the old `admin123` admin and `demo123` demo accounts are still in the `mongo-data` volume. Change those passwords, or reset with `docker compose down -v` (this deletes ALL data).
-
-No Docker? The same `node setup.mjs` + `cd server && npm i && npm run dev` + `cd client && npm i && npm run dev` works with a local MongoDB on :27017.
+A company employs engineers, and an engineer leads technicians. Everyone works alone by default. Invitations, applications and offers arrive in the Inbox; accepting replaces the previous employer. Customers see affiliation badges on provider cards.
