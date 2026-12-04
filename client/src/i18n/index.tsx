@@ -1,31 +1,57 @@
-import { createContext, useCallback, useContext, useMemo, useState, ReactNode } from 'react';
-import bsLtr from 'bootstrap/dist/css/bootstrap.min.css?url';
-import bsRtl from 'bootstrap/dist/css/bootstrap.rtl.min.css?url';
-import { DICTS, Keys, Lang, errorMessage, format, yearsText } from './core';
-export type { Keys, Lang } from './core';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+  ReactNode,
+} from "react";
+import bsLtr from "bootstrap/dist/css/bootstrap.min.css?url";
+import bsRtl from "bootstrap/dist/css/bootstrap.rtl.min.css?url";
+import { DICTS, Keys, Lang, errorMessage, format, yearsText } from "./core";
+export type { Keys, Lang } from "./core";
 
 export const getInitialLang = (): Lang => {
-  try { const s = localStorage.getItem('sf_lang'); if (s === 'ar' || s === 'en') return s; } catch {  }
-  return (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  try {
+    const s = localStorage.getItem("sf_lang");
+    if (s === "ar" || s === "en") return s;
+  } catch {}
+  return (navigator.language || "").toLowerCase().startsWith("ar")
+    ? "ar"
+    : "en";
 };
 
-
 export function applyDocLang(lang: Lang): Promise<void> {
-  const href = lang === 'ar' ? bsRtl : bsLtr;
-  const old = document.getElementById('bs-css') as HTMLLinkElement | null;
-  const done = () => { document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; };
-  if (old && old.getAttribute('href') === href) { done(); return Promise.resolve(); }
-  return new Promise(resolve => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = href;
-    const finish = () => { old?.remove(); link.id = 'bs-css'; done(); resolve(); };
-    link.onload = finish; link.onerror = finish;
+  const href = lang === "ar" ? bsRtl : bsLtr;
+  const old = document.getElementById("bs-css") as HTMLLinkElement | null;
+  const done = () => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  };
+  if (old && old.getAttribute("href") === href) {
+    done();
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    const finish = () => {
+      old?.remove();
+      link.id = "bs-css";
+      done();
+      resolve();
+    };
+    link.onload = finish;
+    link.onerror = finish;
     document.head.prepend(link);
   });
 }
 
 interface Ctx {
-  lang: Lang; dir: 'ltr' | 'rtl'; setLang: (l: Lang) => void;
+  lang: Lang;
+  dir: "ltr" | "rtl";
+  setLang: (l: Lang) => void;
   t: (key: Keys, vars?: Record<string, string | number>) => string;
   tc: (category: string) => string;
   ts: (status: string) => string;
@@ -39,19 +65,26 @@ export const useI18n = () => useContext(I18nCtx);
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);
   const setLang = useCallback((l: Lang) => {
-    try { localStorage.setItem('sf_lang', l); } catch {  }
+    try {
+      localStorage.setItem("sf_lang", l);
+    } catch {}
     applyDocLang(l).then(() => setLangState(l));
   }, []);
   const value = useMemo<Ctx>(() => {
     const d = DICTS[lang];
-    const lookup = (prefix: string, name: string) => d[`${prefix}.${name}` as Keys] ?? name;
+    const lookup = (prefix: string, name: string) =>
+      d[`${prefix}.${name}` as Keys] ?? name;
     return {
-      lang, dir: lang === 'ar' ? 'rtl' : 'ltr', setLang,
+      lang,
+      dir: lang === "ar" ? "rtl" : "ltr",
+      setLang,
       t: (key, vars) => format(d[key], vars),
-      tc: name => lookup('cat', name), ts: s => lookup('status', s),
-      years: n => yearsText(lang, n),
-      date: x => new Date(x).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB'),
-      err: m => errorMessage(lang, m),
+      tc: (name) => lookup("cat", name),
+      ts: (s) => lookup("status", s),
+      years: (n) => yearsText(lang, n),
+      date: (x) =>
+        new Date(x).toLocaleString(lang === "ar" ? "ar-EG" : "en-GB"),
+      err: (m) => errorMessage(lang, m),
     };
   }, [lang, setLang]);
   return <I18nCtx.Provider value={value}>{children}</I18nCtx.Provider>;
